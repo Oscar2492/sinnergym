@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-family-sans: 'Manrope', system-ui, sans-serif;
+  --font-family-mono: 'DM Mono', monospace;
+  --color-bg: #101211;
+  --color-panel: #191d1b;
+  --color-line: #2c332f;
+  --color-muted: #929b94;
+  --color-text: #eef0eb;
+  --color-text-soft: #f5f6f1;
+  --color-lime: #b9f35a;
+  --color-lime-dark: #829e50;
+  --color-inverse: #151a12;
+  --breakpoint-md: 700px;
+  --breakpoint-lg: 1000px;
+}
+
+@utility sidebar-width {
+  width: 235px;
+}
+
+@utility page-max-w {
+  max-width: 1500px;
+}
+
+@utility page-padding {
+  padding-inline: 45px;
+}
+
+@utility page-padding-mobile {
+  padding-inline: 14px;
+}
+
+@utility page-pb {
+  padding-bottom: 28px;
+}
+
+@utility page-pb-mobile {
+  padding-bottom: 90px;
+}
+
+@utility ml-sidebar {
+  margin-left: 235px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--bg);
+  color: var(--color-text);
+  font-family: var(--font-family-sans);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}

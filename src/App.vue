@@ -1,0 +1,20 @@
+<script setup lang="ts">
+  import Sidebar from './components/layout/Sidebar.vue';
+  import MobileNav from './components/layout/MobileNav.vue';
+  import AppHeader from './components/layout/AppHeader.vue';
+  import AppFooter from './components/layout/AppFooter.vue';
+</script>
+
+<template>
+  <div class="shell min-h-screen bg-bg">
+    <Sidebar class="hidden md:flex" />
+    <main
+      class="page-padding-mobile page-pb-mobile md:ml-sidebar md:page-padding md:page-pb md:page-max-w lg:page-padding lg:page-pb"
+    >
+      <AppHeader />
+      <RouterView />
+      <AppFooter />
+    </main>
+    <MobileNav class="md:hidden" />
+  </div>
+</template>
