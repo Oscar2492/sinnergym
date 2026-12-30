@@ -53,7 +53,7 @@
     />
 
     <div
-      class="notice flex gap-[10px] items-start p-[14px_16px] rounded-[9px] bg-[#242a22] border border-[#4a563c] text-[#c5cfbf] text-[11px] line-height-[1.65] mt-[0]"
+      class="notice-card flex gap-[10px] items-start p-[14px_16px] text-[11px] leading-[1.65] mt-0"
     >
       <Info :size="18" class="text-lime shrink-0" />
       <span>{{ t('training.notice') }}</span>
@@ -63,12 +63,8 @@
       <button
         v-for="r in routines"
         :key="r.id"
-        :class="
-          [
-            'bg-[#1b201d] text-muted border border-line rounded-lg text-xs px-4 py-2.5',
-            selected === r.id ? 'bg-lime/16 text-lime border-lime-dark' : '',
-          ].join(' ')
-        "
+        class="glow-hover bg-panel text-muted border border-line rounded-lg text-xs px-4 py-2.5 hover:text-lime"
+        :class="selected === r.id ? 'accent-bg-soft text-lime border-lime' : ''"
         @click="selected = r.id"
       >
         {{ r.name }}
@@ -77,7 +73,7 @@
 
     <SectionTitle :label="current.focus" :title="current.name">
       <template #right>
-        <Tag variant="lime">{{ t('training.exercises', { count: current.items.length }) }}</Tag>
+        <Tag variant="cyan">{{ t('training.exercises', { count: current.items.length }) }}</Tag>
       </template>
     </SectionTitle>
 
@@ -94,13 +90,13 @@
       />
     </div>
 
-    <div class="save-row flex items-center justify-between text-[#929b94] text-[11px] mt-[16px]">
+    <div class="save-row flex items-center justify-between text-muted text-[11px] mt-[16px]">
       <span>{{ done.length }} {{ t('training.marked', { count: done.length }) }}</span>
       <Button variant="primary" @click="save">{{ t('training.saveSession') }}</Button>
     </div>
 
     <div
-      class="notice flex gap-[10px] items-start p-[14px_16px] rounded-[9px] bg-[#242a22] border border-[#4a563c] text-[#c5cfbf] text-[11px] line-height-[1.65] mt-[16px]"
+      class="notice-card flex gap-[10px] items-start p-[14px_16px] text-[11px] leading-[1.65] mt-[16px]"
     >
       <span>{{ t('training.cardioNotice') }}</span>
     </div>

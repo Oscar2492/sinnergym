@@ -48,7 +48,7 @@
       :description="t('nutrition.description')"
     />
 
-    <div class="grid grid-cols-2 gap-[13px] md:grid-cols-1">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-[13px]">
       <Card class="p-[20px]">
         <small class="font-mono text-[10px] tracking-wider text-muted block">
           {{ t('nutrition.caloriesTitle') }}
@@ -57,8 +57,13 @@
           {{ s.calories }}
           <small class="text-[11px] text-muted">{{ t('nutrition.caloriesUnit') }}</small>
         </div>
-        <div class="h-[6px] rounded-[9px] bg-[#343c36] overflow-hidden">
-          <div class="h-full bg-lime rounded-[9px]" :style="{ width: `${pct}%` }" />
+        <div class="h-1.5 rounded-full bg-track">
+          <div
+            class="h-full neon-progress"
+            :style="{
+              width: `${pct}%`,
+            }"
+          />
         </div>
         <label
           class="field-row flex items-center justify-between gap-[10px] text-[11px] text-muted mt-[17px]"
@@ -93,7 +98,7 @@
             <small class="font-mono text-[9px] text-muted">{{ t('nutrition.fat') }}</small>
           </div>
         </div>
-        <p class="text-[11px] text-muted line-height-[1.7] m-0">
+        <p class="text-[11px] text-muted leading-[1.7] m-0">
           {{ t('nutrition.macrosNote') }}
         </p>
       </Card>
@@ -101,19 +106,19 @@
 
     <SectionTitle :label="t('nutrition.mealIdeasTitle')" :title="t('nutrition.addMealIdeas')" />
 
-    <div class="grid grid-cols-4 gap-[10px] md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid grid-cols-2 gap-[10px] md:grid-cols-4">
       <button
         v-for="m in s.mealIdeas"
         :key="m.name"
-        class="card flex flex-col gap-[9px] min-h-[160px] cursor-pointer border border-line rounded-xl p-[15px] text-text hover:border-lime-dark transition-colors"
+        class="card-surface glow-hover flex flex-col gap-[9px] min-h-[160px] cursor-pointer p-[15px] text-text text-left"
         @click="s.addMeal(m)"
       >
         <small class="text-lime font-mono text-[9px]"
           >{{ m.calories }} {{ t('nutrition.caloriesUnit') }}</small
         >
         <b class="text-[12px]">{{ m.name }}</b>
-        <span class="text-[10px] text-muted line-height-[1.5]">{{ m.description }}</span>
-        <small class="font-mono text-[9px] text-[#b4beb4] mt-auto">{{
+        <span class="text-[10px] text-muted leading-[1.5]">{{ m.description }}</span>
+        <small class="font-mono text-[9px] text-muted mt-auto">{{
           t('nutrition.macrosShort', { protein: m.protein, carbs: m.carbs, fat: m.fat })
         }}</small>
         <i class="flex items-center gap-[4px] text-[10px] text-lime mt-auto">
@@ -124,15 +129,15 @@
 
     <SectionTitle :label="t('nutrition.manualTitle')" :title="t('nutrition.manualHeadline')" />
 
-    <form class="card custom-form p-[20px]" @submit.prevent="addManualMeal">
+    <form class="card-surface custom-form p-[20px]" @submit.prevent="addManualMeal">
       <Input
         v-model="formName"
         type="text"
-        placeholder="{{ t('nutrition.mealName') }}"
+        :placeholder="t('nutrition.mealName')"
         required
         class="w-full"
       />
-      <div class="input-grid grid grid-cols-4 gap-[10px] mt-[5px]">
+      <div class="input-grid grid grid-cols-2 md:grid-cols-4 gap-[10px] mt-[5px]">
         <label class="font-mono text-[10px] text-muted block">
           {{ t('nutrition.kcalLabel') }}
           <Input
@@ -173,7 +178,7 @@
 
     <MealRow v-for="m in s.meals" :key="m.id" :meal="m" @remove="s.removeMeal" />
 
-    <p class="disclaimer text-[10px] text-muted line-height-[1.7] mt-[20px]">
+    <p class="disclaimer text-[10px] text-muted leading-[1.7] mt-[20px]">
       {{ t('nutrition.disclaimer') }}
     </p>
   </section>

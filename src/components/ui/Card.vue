@@ -5,10 +5,7 @@
 </script>
 
 <template>
-  <article
-    class="bg-panel border border-line rounded-xl p-5 transition-colors hover:border-lime/30"
-    :class="{ 'p-5': padded !== false }"
-  >
+  <article class="card-surface" :class="{ 'p-5': padded === true }">
     <slot />
   </article>
 </template>

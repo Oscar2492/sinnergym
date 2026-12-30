@@ -15,9 +15,9 @@
 </script>
 
 <template>
-  <article class="card flex items-center justify-between gap-[10px] mb-[8px]">
+  <article class="card-surface flex items-center justify-between gap-[10px] p-[14px_16px] mb-[8px]">
     <div class="grid gap-[5px]">
-      <b>{{ meal.name }}</b>
+      <b class="text-text-soft">{{ meal.name }}</b>
       <small class="text-[10px] text-muted">{{ meal.description }}</small>
       <span class="text-[10px] text-muted">
         {{ meal.calories }} {{ t('nutrition.caloriesUnit') }} · P {{ meal.protein }}g · C
@@ -25,7 +25,8 @@
       </span>
     </div>
     <button
-      class="bg-transparent border-none text-muted p-0 text-xs hover:text-lime transition-colors"
+      class="glow-hover bg-transparent border-none text-muted p-2 rounded-lg text-xs hover:text-lime"
+      :aria-label="t('common.remove')"
       @click="emit('remove', meal.id)"
     >
       <Trash2 :size="17" />

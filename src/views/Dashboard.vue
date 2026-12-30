@@ -24,7 +24,10 @@
 
   const { t } = useI18n();
   const s = useAppStore();
-  const { percentage } = useProgress(s.completed, s.habits.length);
+  const { percentage } = useProgress(
+    () => s.completed,
+    () => s.habits.length,
+  );
   const left = computed(() => Math.max(0, s.calorieTarget - s.calories));
 
   function toggleHabit(id: string) {
@@ -43,16 +46,16 @@
       :day="t('common.day', { day: '01' })"
     />
 
-    <div class="grid grid-cols-[1.6fr_1fr] gap-[13px]">
+    <div class="grid grid-cols-1 md:grid-cols-[1.6fr_1fr] gap-[13px]">
       <Card class="p-[20px]">
         <div class="flex items-center justify-between mb-[22px]">
           <span class="font-mono text-[10px] tracking-wider text-muted">
             {{ t('dashboard.progressTitle') }}
           </span>
-          <Tag variant="lime">{{ t('dashboard.progressTag') }}</Tag>
+          <Tag variant="cyan">{{ t('dashboard.progressTag') }}</Tag>
         </div>
         <div class="flex items-center gap-[20px] mb-[22px]">
-          <strong class="font-mono text-[48px] tracking-tighter">
+          <strong class="font-mono text-[48px] tracking-tighter shrink-0 whitespace-nowrap">
             01 <small class="text-[18px] text-muted">/90</small>
           </strong>
           <span class="grid gap-[5px] text-[13px]">
@@ -105,7 +108,7 @@
         :label="t('dashboard.caloriesTitle')"
         :value="s.calories"
         :unit="t('common.of', { total: s.calorieTarget })"
-        :caption="t('dashboard.remaining', { remaining: left })"
+        :caption="t('common.remaining', { remaining: left })"
       />
       <MetricCard
         :icon="Droplets"
@@ -134,7 +137,7 @@
             v-model.number="s.steps"
             type="number"
             min="0"
-            placeholder="{{ t('dashboard.stepsPlaceholder') }}"
+            :placeholder="t('dashboard.stepsPlaceholder')"
             class="compact w-[105px]"
           />
         </template>
@@ -148,7 +151,7 @@
       :link-label="t('dashboard.viewHabits')"
     />
 
-    <div class="grid grid-cols-[1.3fr_1fr] gap-[13px] md:grid-cols-1">
+    <div class="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-[13px]">
       <Card class="p-[20px]">
         <div class="flex items-center justify-between">
           <span class="font-mono text-[10px] tracking-wider text-muted">
@@ -156,7 +159,7 @@
           </span>
           <RouterLink
             to="/habits"
-            class="flex items-center gap-[7px] text-lime text-decoration-none text-[10px] hover:underline"
+            class="flex items-center gap-[7px] text-lime no-underline text-[10px] hover:underline"
           >
             {{ t('dashboard.viewAllHabits') }}
           </RouterLink>
@@ -175,12 +178,12 @@
       <Card class="p-[20px] training-promo flex flex-col">
         <Dumbbell class="text-lime mb-[16px] mt-[16px]" />
         <h3 class="m-0">{{ t('dashboard.trainingTitle') }}</h3>
-        <p class="text-[11px] text-muted line-height-[1.7] mb-[0]">
+        <p class="text-[11px] text-muted leading-[1.7] mb-0">
           {{ t('dashboard.trainingDescription') }}
         </p>
         <RouterLink
           to="/training"
-          class="mt-auto inline-flex items-center gap-[7px] bg-lime text-inverse font-bold text-xs px-4 py-2.5 rounded hover:bg-lime/90 active:bg-lime/80 text-decoration-none"
+          class="glow-primary mt-auto inline-flex items-center gap-[7px] bg-lime text-inverse font-bold text-xs px-4 py-2.5 rounded-lg no-underline"
         >
           {{ t('dashboard.openTraining') }}
           <ArrowUpRight :size="15" />

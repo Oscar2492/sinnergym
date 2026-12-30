@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { computed } from 'vue';
   import { useAppStore } from '../stores/app';
   import { useI18n } from 'vue-i18n';
   import { BookOpen } from 'lucide-vue-next';
@@ -11,7 +12,7 @@
   const { t } = useI18n();
   const s = useAppStore();
 
-  const words = s.journal.trim() ? s.journal.trim().split(/\s+/).length : 0;
+  const words = computed(() => (s.journal.trim() ? s.journal.trim().split(/\s+/).length : 0));
 </script>
 
 <template>
@@ -29,17 +30,17 @@
           <BookOpen :size="17" />
           {{ t('journal.entryTitle') }}
         </b>
-        <Tag variant="lime">{{ words }} {{ t('journal.words', { count: words }) }}</Tag>
+        <Tag variant="lime">{{ t('journal.words', { count: words }) }}</Tag>
       </div>
       <textarea
         v-model="s.journal"
         rows="14"
-        class="w-full min-h-[240px] resize-vertical line-height-[1.7] text-[12px] mt-[17px] bg-[#111513] border border-line rounded text-text px-3 py-2 focus:border-lime outline-none"
+        class="w-full min-h-[240px] resize-vertical leading-[1.7] text-[12px] mt-[17px] bg-field border border-line rounded-lg text-text px-3 py-2 transition-colors"
         :placeholder="t('journal.placeholder')"
       />
       <div class="flex justify-between mt-[10px] font-mono text-[9px] text-muted">
         <small>{{ t('common.autoSaved') }}</small>
-        <span>{{ words }} / 1.000 {{ t('common.of', { total: 'palabras' }) }}</span>
+        <span>{{ t('journal.wordCount', { count: words }) }}</span>
       </div>
     </Card>
 

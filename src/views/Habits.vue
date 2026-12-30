@@ -9,7 +9,10 @@
 
   const { t } = useI18n();
   const s = useAppStore();
-  const { percentage } = useProgress(s.completed, s.habits.length);
+  const { percentage } = useProgress(
+    () => s.completed,
+    () => s.habits.length,
+  );
 
   function toggleHabit(id: string) {
     const habit = s.habits.find((h) => h.id === id);
@@ -26,23 +29,29 @@
       :description="t('habits.description')"
     />
 
-    <Card class="habit-summary p-[20px] flex items-center justify-between gap-[12px]">
-      <div>
-        <small class="font-mono text-[10px] tracking-wider text-muted block">
-          {{ t('habits.completionTitle') }}
-        </small>
-        <strong class="font-mono text-[31px] block mt-[6px]">
-          {{ s.completed }}
-          <small class="text-[13px] text-muted">{{
-            t('common.of', { total: s.habits.length })
-          }}</small>
-        </strong>
+    <Card class="habit-summary p-[20px]">
+      <div class="flex items-end justify-between gap-[20px] flex-wrap">
+        <div>
+          <small class="font-mono text-[10px] tracking-wider text-muted block">
+            {{ t('habits.completionTitle') }}
+          </small>
+          <strong class="font-mono text-[31px] block mt-[6px]">
+            {{ s.completed }}
+            <small class="text-[13px] text-muted">{{
+              t('common.of', { total: s.habits.length })
+            }}</small>
+          </strong>
+        </div>
+        <div class="flex-1 min-w-[180px] max-w-[360px]">
+          <b class="font-mono text-[20px] text-lime block text-right mb-[8px]"
+            >{{ percentage }}%</b
+          >
+          <Track :width="percentage" />
+        </div>
       </div>
-      <b class="font-mono text-[23px] text-lime">{{ percentage }}%</b>
-      <Track :width="percentage" class="w-[320px]" />
     </Card>
 
-    <div class="grid grid-cols-2 gap-[9px] mt-[13px] md:grid-cols-2 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-[9px] mt-[13px] md:grid-cols-2">
       <HabitItem
         v-for="(h, i) in s.habits"
         :key="h.id"
@@ -54,7 +63,7 @@
     </div>
 
     <div
-      class="notice mt-[16px] p-[14px_16px] rounded-[9px] bg-[#242a22] border border-[#4a563c] text-[#c5cfbf] text-[11px] line-height-[1.65]"
+      class="notice-card mt-[16px] p-[14px_16px] text-[11px] leading-[1.65]"
     >
       {{ t('habits.notice') }}
     </div>

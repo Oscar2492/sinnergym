@@ -7,10 +7,12 @@
 
 <template>
   <span
-    class="grid place-items-center rounded flex-none transition-colors text-[11px]"
+    class="grid place-items-center rounded-md flex-none transition-colors text-[11px] font-bold"
     :style="{ width: (size ?? 21) + 'px', height: (size ?? 21) + 'px' }"
     :class="
-      checked ? 'border-0 bg-lime text-inverse' : 'border border-[#59645b] rounded-md text-[#111]'
+      checked
+        ? 'neon-check border-0 bg-lime text-inverse'
+        : 'border border-line text-transparent bg-field'
     "
   >
     {{ checked ? '✓' : '' }}
