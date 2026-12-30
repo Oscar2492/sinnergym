@@ -10,12 +10,11 @@
 
 <template>
   <nav
-    class="fixed inset-x-0 bottom-0 z-[10] flex justify-around bg-[#171c19] border-t border-line px-2 py-[7px] pb-[calc(7px+env(safe-area-inset-bottom))] md:hidden"
+    class="fixed inset-x-0 bottom-0 z-[60] flex justify-around bg-panel border-t border-line px-2 py-[7px] pb-[calc(7px+env(safe-area-inset-bottom))] md:hidden"
   >
-    <NavLink v-for="link in navLinks" :key="link.to" :link="link" :active="path === link.to">
+    <NavLink v-for="link in navLinks" :key="link.to" :link="link" :active="path === link.to" mobile>
       <template #label>
-        <component :is="link.icon" class="shrink-0" size="18" />
-        <small class="text-[8px]">{{ link.label }}</small>
+        <small class="text-[8px] font-medium leading-none">{{ link.label }}</small>
       </template>
     </NavLink>
   </nav>

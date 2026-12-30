@@ -3,6 +3,10 @@
   import MobileNav from './components/layout/MobileNav.vue';
   import AppHeader from './components/layout/AppHeader.vue';
   import AppFooter from './components/layout/AppFooter.vue';
+  import ThemeCustomizer from './components/layout/ThemeCustomizer.vue';
+  import { useTheme } from './composables/useTheme';
+
+  useTheme();
 </script>
 
 <template>
@@ -16,5 +20,6 @@
       <AppFooter />
     </main>
     <MobileNav class="md:hidden" />
+    <ThemeCustomizer />
   </div>
 </template>

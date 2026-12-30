@@ -1,14 +1,20 @@
 <script setup lang="ts">
   defineProps<{
-    variant?: 'lime' | 'muted';
+    variant?: 'lime' | 'muted' | 'cyan' | 'magenta';
   }>();
 </script>
 
 <template>
   <span
-    class="font-mono text-[9px] rounded border px-2 py-0.5 uppercase tracking-wider"
+    class="tag-base"
     :class="
-      variant === 'muted' ? 'text-muted border-line/40' : 'text-lime bg-lime/10 border-lime/20'
+      variant === 'muted'
+        ? 'tag-muted'
+        : variant === 'cyan'
+          ? 'tag-cyan'
+          : variant === 'magenta'
+            ? 'tag-magenta'
+            : 'tag-accent'
     "
   >
     <slot />

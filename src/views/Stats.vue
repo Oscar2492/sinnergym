@@ -18,7 +18,7 @@
       :description="t('stats.description')"
     />
 
-    <div class="grid grid-cols-3 gap-[12px] md:grid-cols-3 lg:grid-cols-3">
+    <div class="grid grid-cols-1 gap-[12px] md:grid-cols-3">
       <Card class="stat p-[16px] grid gap-[10px]">
         <TrendingUp class="text-lime shrink-0" />
         <small class="font-mono text-[10px] text-muted">{{ t('stats.weightTitle') }}</small>
@@ -29,7 +29,7 @@
         <p class="text-[11px] text-muted m-0">{{ t('stats.weightNote') }}</p>
       </Card>
       <Card class="stat p-[16px] grid gap-[10px]">
-        <Target class="text-lime shrink-0" />
+        <Target class="text-cyan shrink-0" />
         <small class="font-mono text-[10px] text-muted">{{ t('stats.habitsTitle') }}</small>
         <strong class="font-mono text-[29px]">
           {{ s.completed }}
@@ -40,7 +40,7 @@
         <p class="text-[11px] text-muted m-0">{{ t('stats.habitsNote') }}</p>
       </Card>
       <Card class="stat p-[16px] grid gap-[10px]">
-        <CalendarDays class="text-lime shrink-0" />
+        <CalendarDays class="text-magenta shrink-0" />
         <small class="font-mono text-[10px] text-muted">{{ t('stats.caloriesTitle') }}</small>
         <strong class="font-mono text-[29px]">
           {{ s.calories }}
@@ -55,13 +55,13 @@
         {{ t('stats.chartTitle') }}
       </small>
       <h3 class="text-[19px] mt-[12px]">{{ t('stats.chartHeadline') }}</h3>
-      <p class="text-[11px] text-muted line-height-[1.7] m-0 max-w-[600px]">
+      <p class="text-[11px] text-muted leading-[1.7] m-0 max-w-[600px]">
         {{ t('stats.chartNote') }}
       </p>
     </Card>
 
     <div
-      class="notice mt-[16px] p-[14px_16px] rounded-[9px] bg-[#242a22] border border-[#4a563c] text-[#c5cfbf] text-[11px] line-height-[1.65]"
+      class="notice-card mt-[16px] p-[14px_16px] text-[11px] leading-[1.65]"
     >
       {{ t('stats.storageNotice') }}
     </div>

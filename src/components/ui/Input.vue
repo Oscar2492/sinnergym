@@ -17,7 +17,7 @@
   }>();
 
   const classes = computed(() =>
-    'bg-[#111513] border border-line rounded text-text px-3 py-2 text-xs focus:border-lime outline-none transition-colors disabled:opacity-50'.trim(),
+    'bg-field border border-line rounded-lg text-text px-3 py-2 text-xs transition-colors disabled:opacity-50'.trim(),
   );
 </script>
 
